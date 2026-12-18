@@ -781,13 +781,13 @@ and <code class="docutils literal notranslate"><span class="pre">put</span></cod
 <h2 id="map-your-data-to-idss"><span id="2.-Map-your-data-to-IDSs"></span>2. Map your data to IDSs<a class="headerlink" href="#map-your-data-to-idss" title="Link to this heading">¶</a></h2>
 <p>Before writing code, find where your inputs and outputs live in the Data Dictionary:</p>
 <ul class="simple">
-<li><p>Browse the <a class="reference external" href="https://imas-data-dictionary.readthedocs.io/en/latest/reference_ids.html" title="(in IMAS Data Dictionary v4.1.1-100-g315d3132)"><span class="xref std std-doc">IDS reference</span></a> for IDSs covering your
+<li><p>Browse the <a class="reference external" href="https://imas-data-dictionary.readthedocs.io/en/latest/reference_ids.html" title="(in IMAS Data Dictionary v4.1.1-102-gb14a2143)"><span class="xref std std-doc">IDS reference</span></a> for IDSs covering your
 system. Diagnostics usually have a dedicated IDS (for example <code class="docutils literal notranslate"><span class="pre">camera_ir</span></code>,
 <code class="docutils literal notranslate"><span class="pre">reflectometer_profile</span></code>, <code class="docutils literal notranslate"><span class="pre">reflectometer_fluctuation</span></code>, <code class="docutils literal notranslate"><span class="pre">interferometer</span></code>). Plasma inputs
 usually come from <code class="docutils literal notranslate"><span class="pre">equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">core_profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_profiles</span></code> or <code class="docutils literal notranslate"><span class="pre">plasma_profiles</span></code>, and
 machine geometry from <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">pf_active</span></code> and similar IDSs.</p></li>
 <li><p>For each quantity, check its <strong>units</strong>, its <strong>coordinates</strong> (which node gives its axis, see
-<a class="reference external" href="https://imas-data-dictionary.readthedocs.io/en/latest/coordinates.html" title="(in IMAS Data Dictionary v4.1.1-100-g315d3132)"><span>Coordinates and time handling</span></a>) and whether it is <strong>time-dependent</strong>.</p></li>
+<a class="reference external" href="https://imas-data-dictionary.readthedocs.io/en/latest/coordinates.html" title="(in IMAS Data Dictionary v4.1.1-102-gb14a2143)"><span>Coordinates and time handling</span></a>) and whether it is <strong>time-dependent</strong>.</p></li>
 <li><p>If your data lives on an unstructured or complex mesh, it goes into a <strong>GGD</strong> (generic grid
 description), see <a class="reference internal" href="../background/ggd.html"><span class="doc">Data on grids: the GGD</span></a>.</p></li>
 <li><p>If something you need is missing in the Data Dictionary, ask on the
