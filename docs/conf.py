@@ -99,4 +99,9 @@ html_theme_options = {
     ],
 }
 
-linkcheck_ignore = [r"https://zenodo\.org/.*"]  # rate-limited, checked by the build itself
+linkcheck_ignore = [
+    r"https://zenodo\.org/.*",  # rate-limited, checked by the build itself
+    r"https://iopscience\.iop\.org/.*",  # returns 403 to CI runners (bot protection)
+]
+# reveal.js slides use "#/..." hash routes, which are not HTML anchors ("^!" is the default)
+linkcheck_anchors_ignore = ["^!", "^/"]
