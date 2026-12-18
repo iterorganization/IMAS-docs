@@ -7,6 +7,7 @@ how IMAS addresses it, a short example and where to go next.
 :maxdepth: 1
 
 adapting-a-code
+getting-started-windows
 ```
 
 ```{admonition} Your story is not here?
