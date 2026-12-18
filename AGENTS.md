@@ -15,6 +15,8 @@ copies them from the `IMAS-tutorial` repo into `docs/tutorials/notebooks/` (git-
 ```bash
 pip install -r requirements-docs.txt
 scripts/fetch_tutorials.sh
+scripts/fetch_data.sh   # Zenodo files for executed pages, into _data/
+export IMAS_DOCS_DATA=$PWD/_data
 sphinx-build -W --keep-going -b html docs _build/html          # same as CI: warnings are errors
 sphinx-build -b html -D nb_execution_mode=off docs _build/html  # fast, skips code execution
 sphinx-build -b linkcheck -D nb_execution_mode=off docs _build/linkcheck
@@ -43,5 +45,9 @@ sphinx-build -b linkcheck -D nb_execution_mode=off docs _build/linkcheck
   theme options at `config-inited`, and without it the build crashes (`KeyError: 'font'`).
 - IMAS-Python logs INFO messages at import; pages hide them with a `remove-cell` that sets
   `os.environ["IMAS_LOGLEVEL"] = "WARNING"` before `import imas`.
+- Executed cells that need Zenodo data must copy it from `$IMAS_DOCS_DATA` (filled by
+  `scripts/fetch_data.sh`, cached in CI) and only fall back to downloading: Zenodo answers CI
+  runners with HTTP 429. Show the user-facing download in a static block, do the copy in a
+  `remove-cell` (see `docs/user-stories/adapting-a-code.md`).
 - IMAS-Python 2.3: use `imas.identifiers.<name>` (attribute access); `from imas.identifiers import ...`
   fails. netCDF data entries do not support `get_slice`.

@@ -90,11 +90,23 @@ import os
 os.environ["IMAS_LOGLEVEL"] = "WARNING"
 ```
 
-```{code-cell} python
+```python
 import urllib.request
 
 url = "https://zenodo.org/records/17062700/files/iter_scenario_53298_seq1_DD4.nc"
 path, _ = urllib.request.urlretrieve(url, "iter_scenario.nc")
+```
+
+```{code-cell} python
+:tags: [remove-cell]
+# the build copies the file fetched by scripts/fetch_data.sh, or downloads it as shown above
+import os, shutil, urllib.request
+name = "iter_scenario_53298_seq1_DD4.nc"
+cached = os.path.join(os.environ.get("IMAS_DOCS_DATA", ""), name)
+if os.path.isfile(cached):
+    shutil.copy(cached, "iter_scenario.nc")
+else:
+    urllib.request.urlretrieve(f"https://zenodo.org/records/17062700/files/{name}", "iter_scenario.nc")
 ```
 
 Read the IDS from the input data entry:

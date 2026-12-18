@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MPLBACKEND: Agg
+      IMAS_DOCS_DATA: ${{ github.workspace }}/_data # Zenodo files used by executed pages
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +40,15 @@ jobs:
 
       - name: Fetch tutorial notebooks
         run: scripts/fetch_tutorials.sh
+
+      - name: Restore Zenodo data
+        uses: actions/cache@v4
+        with:
+          path: _data
+          key: zenodo-data-${{ hashFiles('scripts/fetch_data.sh') }}
+
+      - name: Fetch Zenodo data
+        run: scripts/fetch_data.sh
 
       - name: Restore execution cache
         uses: actions/cache@v4
