@@ -202,12 +202,14 @@ idslist -u iter_scenario_53298_seq1_DD4.nc
 
 ```{code-cell} python
 :tags: [remove-cell]
-# the build downloads the file with Python instead of curl
-import urllib.request
-urllib.request.urlretrieve(
-    "https://zenodo.org/records/17062700/files/iter_scenario_53298_seq1_DD4.nc",
-    "iter_scenario_53298_seq1_DD4.nc",
-)
+# the build copies the file fetched by scripts/fetch_data.sh, or downloads it with Python
+import os, shutil, urllib.request
+name = "iter_scenario_53298_seq1_DD4.nc"
+cached = os.path.join(os.environ.get("IMAS_DOCS_DATA", ""), name)
+if os.path.isfile(cached):
+    shutil.copy(cached, name)
+else:
+    urllib.request.urlretrieve(f"https://zenodo.org/records/17062700/files/{name}", name)
 ```
 
 Plot its electron temperature and density profiles. With `lazy=True`, IMAS-Python loads data

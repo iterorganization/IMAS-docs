@@ -6,3 +6,4 @@ docs/tutorials/notebooks/
 .ipynb_checkpoints/
 __pycache__/
 .venv/
+_data/
