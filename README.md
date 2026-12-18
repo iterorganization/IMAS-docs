@@ -1,7 +1,7 @@
 # IMAS documentation hub
 
 Source of the open-access IMAS documentation hub:
-**https://olivhoenen.github.io/IMAS-docs/**
+**https://iterorganization.github.io/IMAS-docs/**
 
 The hub explains what IMAS (the Integrated Modelling & Analysis Suite) is and how to get started,
 organised around **user stories**: background, how IMAS addresses the problem, a short working
